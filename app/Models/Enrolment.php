@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
 class Enrolment extends Model
 {
+
+    use HasFactory;
 
     public function learner(): BelongsTo {
         return $this->belongsTo(Learner::class);

@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Learner Progress</title>
-    @vite(['resources/css/app.css'])
+    @if (!app()->environment('testing'))
+        @vite(['resources/css/app.css'])
+    @endif
 </head>
 <body class="bg-white text-slate-900">
 <div class="mx-auto max-w-5xl p-6 space-y-6">
@@ -81,7 +83,7 @@
                     @forelse ($rows as $enrolment)
                         <div class="grid grid-cols-3 px-3 py-2 text-sm border-t">
                             <div class="col-span-2">{{ $enrolment->course->name }}</div>
-                            <div class="text-right tabular-nums">{{ $enrolment->progress }}%</div>
+                            <div class="text-right tabular-nums">{{ (int) $enrolment->progress }}%</div>
                         </div>
                     @empty
                         <div class="px-3 py-2 text-sm text-slate-600 border-t">
